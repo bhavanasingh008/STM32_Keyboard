@@ -42,6 +42,16 @@
 			<location>C:/Users/C_Bhavana_Singh/STM32Cube/Repository/STM32Cube_FW_H7_V1.13.0/Drivers/BSP/STM32H747I-DISCO</location>
 		</link>
 		<link>
+			<name>STM32_USB_Device_Library</name>
+			<type>2</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/Middlewares/ST/STM32_USB_Device_Library</location>
+		</link>
+		<link>
+			<name>USB_DEVICE</name>
+			<type>2</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE</location>
+		</link>
+		<link>
 			<name>stm32h747xx_flash_CM7.ld</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/CM7/stm32h747xx_flash_CM7.ld</locationURI>
@@ -50,6 +60,31 @@
 			<name>wm8994</name>
 			<type>2</type>
 			<location>C:/Users/C_Bhavana_Singh/STM32Cube/Repository/STM32Cube_FW_H7_V1.13.0/Drivers/BSP/Components/wm8994</location>
+		</link>
+		<link>
+			<name>Middlewares/STM32_USB_Device_Library</name>
+			<type>2</type>
+			<locationURI>virtual:/virtual</locationURI>
+		</link>
+		<link>
+			<name>USB_DEVICE/usb_device.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE/App/usb_device.c</location>
+		</link>
+		<link>
+			<name>USB_DEVICE/usbd_cdc_if.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE/App/usbd_cdc_if.c</location>
+		</link>
+		<link>
+			<name>USB_DEVICE/usbd_conf.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE/Target/usbd_conf.c</location>
+		</link>
+		<link>
+			<name>USB_DEVICE/usbd_desc.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE/App/usbd_desc.c</location>
 		</link>
 		<link>
 			<name>Utilities/jpeg_utils.c</name>
@@ -167,6 +202,16 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_nor.c</locationURI>
 		</link>
 		<link>
+			<name>Drivers/STM32H7xx_HAL_Driver/stm32h7xx_hal_pcd.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd.c</location>
+		</link>
+		<link>
+			<name>Drivers/STM32H7xx_HAL_Driver/stm32h7xx_hal_pcd_ex.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c</location>
+		</link>
+		<link>
 			<name>Drivers/STM32H7xx_HAL_Driver/stm32h7xx_hal_pwr.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c</locationURI>
@@ -235,6 +280,11 @@
 			<name>Drivers/STM32H7xx_HAL_Driver/stm32h7xx_ll_fmc.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_fmc.c</locationURI>
+		</link>
+		<link>
+			<name>Drivers/STM32H7xx_HAL_Driver/stm32h7xx_ll_usb.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c</location>
 		</link>
 		<link>
 			<name>Middlewares/FreeRTOS/cmsis_os2.c</name>
@@ -520,6 +570,26 @@
 			<name>Middlewares/LibJPEG/jutils.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Middlewares/Third_Party/LibJPEG/source/jutils.c</locationURI>
+		</link>
+		<link>
+			<name>Middlewares/STM32_USB_Device_Library/usbd_cdc.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c</location>
+		</link>
+		<link>
+			<name>Middlewares/STM32_USB_Device_Library/usbd_core.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c</location>
+		</link>
+		<link>
+			<name>Middlewares/STM32_USB_Device_Library/usbd_ctlreq.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c</location>
+		</link>
+		<link>
+			<name>Middlewares/STM32_USB_Device_Library/usbd_ioreq.c</name>
+			<type>1</type>
+			<location>C:/TouchGFXProjects/STM32_Keyboard/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c</location>
 		</link>
 		<link>
 			<name>Application/User/Core/freertos.c</name>
