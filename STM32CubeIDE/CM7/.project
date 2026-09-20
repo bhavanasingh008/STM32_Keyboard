@@ -49,7 +49,7 @@
 		<link>
 			<name>USB_DEVICE</name>
 			<type>2</type>
-			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE</location>
+			<locationURI>PARENT-2-PROJECT_LOC/CM7/USB_DEVICE</locationURI>
 		</link>
 		<link>
 			<name>stm32h747xx_flash_CM7.ld</name>
@@ -65,26 +65,6 @@
 			<name>Middlewares/STM32_USB_Device_Library</name>
 			<type>2</type>
 			<locationURI>virtual:/virtual</locationURI>
-		</link>
-		<link>
-			<name>USB_DEVICE/usb_device.c</name>
-			<type>1</type>
-			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE/App/usb_device.c</location>
-		</link>
-		<link>
-			<name>USB_DEVICE/usbd_cdc_if.c</name>
-			<type>1</type>
-			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE/App/usbd_cdc_if.c</location>
-		</link>
-		<link>
-			<name>USB_DEVICE/usbd_conf.c</name>
-			<type>1</type>
-			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE/Target/usbd_conf.c</location>
-		</link>
-		<link>
-			<name>USB_DEVICE/usbd_desc.c</name>
-			<type>1</type>
-			<location>C:/TouchGFXProjects/STM32_Keyboard/CM7/USB_DEVICE/App/usbd_desc.c</location>
 		</link>
 		<link>
 			<name>Utilities/jpeg_utils.c</name>

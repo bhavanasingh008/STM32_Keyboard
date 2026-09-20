@@ -27,7 +27,10 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "usbd_cdc_if.h"
+#include <string.h>
+/* hUsbDeviceHS is defined in usb_device.c; no header exports it. */
+extern USBD_HandleTypeDef hUsbDeviceHS;
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -88,6 +91,7 @@ const osThreadAttr_t videoTask_attributes = {
 /* USER CODE BEGIN PV */
 OTM8009A_Object_t OTM8009AObj;
 OTM8009A_IO_t IOCtx;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -110,7 +114,7 @@ void TouchGFX_Task(void *argument);
 extern void videoTaskFunc(void *argument);
 
 /* USER CODE BEGIN PFP */
-
+void UsbTask(void *argument);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -206,7 +210,7 @@ Error_Handler();
   /* Call PreOsInit function */
   MX_TouchGFX_PreOSInit();
   /* USER CODE BEGIN 2 */
-  MX_USB_DEVICE_Init();
+
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -237,6 +241,12 @@ Error_Handler();
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
+  const osThreadAttr_t usbTask_attributes = {
+      .name = "usbTask",
+      .stack_size = 1024 * 4,
+      .priority = (osPriority_t) osPriorityNormal,
+    };
+  osThreadNew(UsbTask, NULL, &usbTask_attributes);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -934,7 +944,33 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+void UsbTask(void *argument)
+{
+  osDelay(500);
+  MX_USB_DEVICE_Init();
 
+  uint32_t counter = 0;
+  for(;;)
+  {
+    /* Heartbeat over the USB CDC (virtual COM) port to confirm enumeration
+       and the data-IN path work. Open the COM port in a serial terminal
+       (any baud - it's a virtual UART) to see these lines. */
+    char msg[64];
+    int n = snprintf(msg, sizeof(msg),
+        "STM32 Keyboard USB CDC alive: %lu\r\n", counter++);
+
+    /* Only transmit once the host has finished enumeration and set the
+       configuration. Before that, CDC pClassData is NULL and CDC_Transmit_HS
+       would dereference it and hard-fault. CDC_Transmit_HS still returns
+       USBD_BUSY if the previous packet is in flight - fine, retry next tick. */
+    if (hUsbDeviceHS.dev_state == USBD_STATE_CONFIGURED)
+    {
+      CDC_Transmit_HS((uint8_t*)msg, (uint16_t)n);
+    }
+
+    osDelay(1000);
+  }
+}
 /* USER CODE END 4 */
 
 /* USER CODE BEGIN Header_TouchGFX_Task */
