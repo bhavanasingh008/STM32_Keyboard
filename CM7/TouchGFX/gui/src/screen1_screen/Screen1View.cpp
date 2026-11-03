@@ -4,6 +4,7 @@
 #include "stm32h7xx.h"
 #include <math.h>
 #include <string.h>
+#include <stdio.h>
 #include <touchgfx/Unicode.hpp>
 
 #define SAMPLE_RATE         48000
@@ -34,6 +35,17 @@ static uint32_t lastJoyState = 0;      // for edge detection (avoid repeats)
 static float currentPhase = 0.0f;
 
 extern "C" UART_HandleTypeDef huart1;   // USART1 = the ST-LINK virtual COM port
+
+// Plain-C entry point into the USB CDC module (usbd_cdc_if.c). Declared here so
+// the GUI needs no USB device headers or include paths. It is a safe no-op until
+// the host has enumerated the device, and drops a line if the previous packet is
+// still in flight (note events are far slower than USB, so that never happens).
+extern "C" void CDC_SendString(const char* s);
+
+static void sendCdcLine(const char* s)
+{
+    CDC_SendString(s);
+}
 
 static uint32_t shiftFreq(uint32_t baseFreq)
 {
@@ -131,6 +143,11 @@ void Screen1View::playNote(uint32_t frequency, const char* noteName)
     releasePending    = false;
 
     updateNoteAndFreqDisplay(noteName, currentFrequency);
+
+    // Tell the PC to start this note; the PC-side script synthesizes the tone.
+    char line[24];
+    snprintf(line, sizeof(line), "ON %lu\r\n", (unsigned long)currentFrequency);
+    sendCdcLine(line);
 }
 
 Screen1View::Screen1View() {}
@@ -179,6 +196,9 @@ void Screen1View::handleClickEvent(const touchgfx::ClickEvent& event)
     if (event.getType() == touchgfx::ClickEvent::RELEASED ||
         event.getType() == touchgfx::ClickEvent::CANCEL)
     {
+        // Tell the PC to stop the note.
+        sendCdcLine("OFF\r\n");
+
         if (minTicksRemaining > 0)
         {
             releasePending = true;

@@ -187,11 +187,6 @@
 						</toolChain>
 					</folderInfo>
 					<fileInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.307070286.734823990" name="stm32h747i_discovery_lcd.h" rcbsApplicability="disable" resourcePath="STM32H747I-DISCO/stm32h747i_discovery_lcd.h" toolsToInvoke=""/>
-					<fileInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.307070286.637795856" name="usbd_desc_template.c" rcbsApplicability="disable" resourcePath="STM32_USB_Device_Library/Core/Src/usbd_desc_template.c" toolsToInvoke="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.490198837.1931840424">
-						<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.490198837.1931840424" name="MCU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.490198837">
-							<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.34682260" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c"/>
-						</tool>
-					</fileInfo>
 					<sourceEntries>
 						<entry excluding="STM32_USB_Device_Library|USB_DEVICE|Middlewares|Debug/Middlewares|Middlewares/FreeRTOS|STM32H747I-DISCO/stm32h747i_discovery_sdram.c|STM32H747I-DISCO/stm32h747i_discovery_ts.c|STM32H747I-DISCO/stm32h747i_discovery_bus.c|STM32H747I-DISCO/stm32h747i_discovery_qspi.c|STM32H747I-DISCO/stm32h747i_discovery_sd.c|STM32H747I-DISCO/stm32h747i_discovery_lcd.c|STM32H747I-DISCO/stm32h747i_discovery_lcd.h|STM32H747I-DISCO/stm32h747i_discovery_camera.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Middlewares/FreeRTOS"/>

@@ -22,7 +22,7 @@
 #include "usbd_cdc_if.h"
 
 /* USER CODE BEGIN INCLUDE */
-
+#include <string.h>
 /* USER CODE END INCLUDE */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -315,6 +315,24 @@ static int8_t CDC_TransmitCplt_HS(uint8_t *Buf, uint32_t *Len, uint8_t epnum)
 }
 
 /* USER CODE BEGIN PRIVATE_FUNCTIONS_IMPLEMENTATION */
+
+/**
+  * @brief  Send a NUL-terminated ASCII string to the host over the CDC port.
+  *         Safe no-op until enumeration completes (before that the CDC class
+  *         data is NULL and CDC_Transmit_HS would dereference it). Provides a
+  *         plain C entry point so C++ code (the TouchGFX GUI) can print to the
+  *         USB port without pulling in any USB device headers or types.
+  * @param  s: NUL-terminated string to send.
+  * @retval None
+  */
+void CDC_SendString(const char* s)
+{
+  if (hUsbDeviceHS.dev_state != USBD_STATE_CONFIGURED)
+  {
+    return;
+  }
+  CDC_Transmit_HS((uint8_t*)s, (uint16_t)strlen(s));
+}
 
 /* USER CODE END PRIVATE_FUNCTIONS_IMPLEMENTATION */
 

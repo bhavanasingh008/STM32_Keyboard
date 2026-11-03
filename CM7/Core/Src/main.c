@@ -949,25 +949,11 @@ void UsbTask(void *argument)
   osDelay(500);
   MX_USB_DEVICE_Init();
 
-  uint32_t counter = 0;
+  /* USB is now the piano's note channel: the TouchGFX task (Screen1View) is the
+     only thing that writes to the CDC endpoint, so there is no cross-thread
+     race here. This task just keeps the device initialized and then idles. */
   for(;;)
   {
-    /* Heartbeat over the USB CDC (virtual COM) port to confirm enumeration
-       and the data-IN path work. Open the COM port in a serial terminal
-       (any baud - it's a virtual UART) to see these lines. */
-    char msg[64];
-    int n = snprintf(msg, sizeof(msg),
-        "STM32 Keyboard USB CDC alive: %lu\r\n", counter++);
-
-    /* Only transmit once the host has finished enumeration and set the
-       configuration. Before that, CDC pClassData is NULL and CDC_Transmit_HS
-       would dereference it and hard-fault. CDC_Transmit_HS still returns
-       USBD_BUSY if the previous packet is in flight - fine, retry next tick. */
-    if (hUsbDeviceHS.dev_state == USBD_STATE_CONFIGURED)
-    {
-      CDC_Transmit_HS((uint8_t*)msg, (uint16_t)n);
-    }
-
     osDelay(1000);
   }
 }
