@@ -11,16 +11,22 @@
 #include "stm32h7xx_hal.h"
 
 /* ---- source framebuffer -------------------------------------------------- */
+/* Verified against the live hardware (SWD memory dump + ffmpeg/PIL analysis):
+   - The TouchGFX framebuffer symbol `frameBuf` lives at 0xD0119400, NOT
+     0xD0000000 (that address is `videoRGBBuffer`, an unrelated video buffer).
+   - LCD24bpp RGB888, 800x480 visible, but the row STRIDE is padded to 832px
+     (2496 bytes), not 800px (2400). Reading at 2400 shears the image to noise.
+   - Byte order in memory is B,G,R ascending (see FB_B/FB_G/FB_R below). */
 #define SRC_W        800U
 #define SRC_H        480U
 #define SRC_BPP      3U                      /* RGB888 */
-#define SRC_STRIDE   (SRC_W * SRC_BPP)
-#define SRC_FB_BASE  0xD0000000U             /* configured LTDC layer start */
+#define SRC_STRIDE   2496U                   /* 832px padded row pitch (verified) */
+#define SRC_FB_BASE  0xD0119400U             /* TouchGFX frameBuf (single-buffered) */
 
 /* ---- output -------------------------------------------------------------- */
-#define OUT_W        UVC_WIDTH               /* 400 */
+#define OUT_W        UVC_WIDTH               /* 320 */
 #define OUT_H        UVC_HEIGHT              /* 240 */
-#define YUY2_SIZE    (OUT_W * OUT_H * 2U)    /* 192000 bytes */
+#define YUY2_SIZE    (OUT_W * OUT_H * 2U)    /* 153600 bytes */
 
 /* Two YUY2 buffers in SDRAM, placed well past the TouchGFX framebuffers.
    NOTE: if the display corrupts, these may collide with TouchGFX's own SDRAM
@@ -47,7 +53,7 @@ static inline uint8_t clamp8(int v)
 /* DIAGNOSTIC: 1 = generate a known moving grayscale gradient (no framebuffer or
    cache reads) to verify YUY2 streaming end-to-end. 0 = real framebuffer capture.
    Set back to 0 once the stream is confirmed. */
-#define UVC_TEST_PATTERN 1
+#define UVC_TEST_PATTERN 0
 
 void UVC_Capture_Frame(void)
 {
@@ -67,26 +73,27 @@ void UVC_Capture_Frame(void)
     }
   }
 #else
-  /* Use the buffer LTDC is currently scanning out (stable; TouchGFX renders to
-     the other one). Fall back to the configured base if the register looks odd. */
-  uint32_t fb = LTDC_Layer1->CFBAR;   /* framebuffer currently on screen */
-  if ((fb < 0xD0000000U) || (fb >= 0xD2000000U))
-  {
-    fb = SRC_FB_BASE;
-  }
+  /* TouchGFX is single-buffered (setFrameBufferStartAddresses(frameBuf,0,0)),
+     so the live framebuffer is always at the verified fixed address. The LTDC
+     CFBAR register is not reliable here (its value depends on which init ran
+     last), so we use the known frameBuf address directly. */
+  const uint8_t *fb = (const uint8_t *)SRC_FB_BASE;
 
-  /* The framebuffer was written by DMA2D/LTDC (not through the CPU cache), so
-     invalidate before the CPU reads it, or we'd see stale cached pixels. */
+  /* The framebuffer is written by the CPU/DMA2D into cacheable SDRAM and cleaned
+     back for the LTDC; invalidate before reading so we see the latest pixels. */
   SCB_InvalidateDCache_by_Addr((uint32_t *)fb, (int32_t)(SRC_STRIDE * SRC_H));
 
+  /* Scale 800x480 -> OUT_W x OUT_H (nearest-neighbour). Horizontal is 2.5x,
+     vertical 2x, so we compute source coordinates per output pixel instead of
+     a fixed decimation step. Two output pixels per YUY2 macropixel. */
   for (uint32_t y = 0U; y < OUT_H; y++)
   {
-    const uint8_t *srow = (const uint8_t *)(fb + (y * 2U) * SRC_STRIDE);
+    const uint8_t *srow = fb + ((y * SRC_H) / OUT_H) * SRC_STRIDE;
 
     for (uint32_t x = 0U; x < OUT_W; x += 2U)
     {
-      const uint8_t *p0 = srow + ((x)      * 2U) * SRC_BPP;
-      const uint8_t *p1 = srow + ((x + 1U) * 2U) * SRC_BPP;
+      const uint8_t *p0 = srow + (((x)      * SRC_W) / OUT_W) * SRC_BPP;
+      const uint8_t *p1 = srow + (((x + 1U) * SRC_W) / OUT_W) * SRC_BPP;
 
       int r0 = p0[FB_R], g0 = p0[FB_G], b0 = p0[FB_B];
       int r1 = p1[FB_R], g1 = p1[FB_G], b1 = p1[FB_B];
