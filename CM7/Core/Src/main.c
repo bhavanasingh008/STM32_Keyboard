@@ -27,10 +27,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "usbd_cdc_if.h"
-#include <string.h>
-/* hUsbDeviceHS is defined in usb_device.c; no header exports it. */
-extern USBD_HandleTypeDef hUsbDeviceHS;
+#include "uvc_capture.h"   /* UVC Stage 2: live framebuffer -> YUY2 capture */
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -949,12 +946,12 @@ void UsbTask(void *argument)
   osDelay(500);
   MX_USB_DEVICE_Init();
 
-  /* USB is now the piano's note channel: the TouchGFX task (Screen1View) is the
-     only thing that writes to the CDC endpoint, so there is no cross-thread
-     race here. This task just keeps the device initialized and then idles. */
+  /* UVC-only mode: periodically capture the live UI framebuffer as a YUY2 frame
+     for the webcam stream. ~10 Hz; the host pulls frames at its own rate. */
   for(;;)
   {
-    osDelay(1000);
+    UVC_Capture_Frame();   /* generates a test pattern while UVC_TEST_PATTERN=1 */
+    osDelay(100);
   }
 }
 /* USER CODE END 4 */

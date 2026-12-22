@@ -327,11 +327,18 @@ static int8_t CDC_TransmitCplt_HS(uint8_t *Buf, uint32_t *Len, uint8_t epnum)
   */
 void CDC_SendString(const char* s)
 {
+  /* UVC-only mode: the device is registered as a USB Video class, NOT CDC, so
+     there is no CDC endpoint to transmit on and hUsbDeviceHS.pClassData is a
+     video handle. Sending here would misread it and fault - so this is a no-op.
+     Re-enable the body below when the device is registered as CDC again. */
+  (void)s;
+#if 0
   if (hUsbDeviceHS.dev_state != USBD_STATE_CONFIGURED)
   {
     return;
   }
   CDC_Transmit_HS((uint8_t*)s, (uint16_t)strlen(s));
+#endif
 }
 
 /* USER CODE END PRIVATE_FUNCTIONS_IMPLEMENTATION */
