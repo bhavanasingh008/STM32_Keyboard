@@ -31,8 +31,9 @@
 /* Two YUY2 buffers in SDRAM, placed well past the TouchGFX framebuffers.
    NOTE: if the display corrupts, these may collide with TouchGFX's own SDRAM
    use - move them (SDRAM spans 0xD0000000..0xD2000000, 32 MB). */
+/* Spaced 1 MB apart: an 800x480 YUY2 frame is 768 KB, so 256 KB would overlap. */
 #define UVC_SDRAM_BUF0  ((uint8_t *)0xD0700000U)
-#define UVC_SDRAM_BUF1  ((uint8_t *)0xD0740000U)   /* +256 KB (> YUY2_SIZE) */
+#define UVC_SDRAM_BUF1  ((uint8_t *)0xD0800000U)   /* +1 MB (> YUY2_SIZE=768 KB) */
 
 static uint8_t *volatile s_front = UVC_SDRAM_BUF0; /* published (read by streamer) */
 static uint8_t          *s_back  = UVC_SDRAM_BUF1; /* being filled */

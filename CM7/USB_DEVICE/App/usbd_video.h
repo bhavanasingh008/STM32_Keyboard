@@ -59,11 +59,11 @@ extern "C" {
 
 /* These defines shall be updated in the usbd_conf.h file */
 #ifndef UVC_WIDTH
-#define UVC_WIDTH                                     320U   /* QVGA: standard, widely-accepted YUY2 size */
+#define UVC_WIDTH                                     800U   /* 1:1 with the TouchGFX framebuffer */
 #endif /* UVC_WIDTH */
 
 #ifndef UVC_HEIGHT
-#define UVC_HEIGHT                                    240U
+#define UVC_HEIGHT                                    480U
 #endif /* UVC_HEIGHT */
 
 #ifndef UVC_CAM_FPS_FS

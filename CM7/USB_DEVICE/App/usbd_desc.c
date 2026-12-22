@@ -65,7 +65,7 @@
 #define USBD_VID     1155
 #define USBD_LANGID_STRING     1033
 #define USBD_MANUFACTURER_STRING     "STMicroelectronics"
-#define USBD_PID_HS     22354   /* 0x5752: fresh PID again so Windows re-reads the new 320x240 format */
+#define USBD_PID_HS     22355   /* 0x5753: fresh PID so Windows re-reads the new 800x480 format */
 #define USBD_PRODUCT_STRING_HS     "STM32 UVC Camera"
 #define USBD_CONFIGURATION_STRING_HS     "UVC Config"
 #define USBD_INTERFACE_STRING_HS     "UVC Interface"
